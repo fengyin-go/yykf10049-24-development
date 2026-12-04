@@ -29,6 +29,15 @@ function readStorage(): Record<string, EntryRow[]> {
 
 let cache: Record<string, EntryRow[]> | null = null
 
+// 另一个标签页写入后，本页缓存要失效，才能读到最新状态（例如后班已提交、前班已撤出）。
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY) {
+      cache = null
+    }
+  })
+}
+
 export function allRows(): Record<string, EntryRow[]> {
   if (cache === null) {
     cache = readStorage()
@@ -56,4 +65,9 @@ export function resetRows(key: string): EntryRow[] {
 
 export function storageKey(): string {
   return STORAGE_KEY
+}
+
+/** 浏览器恢复/重新进入时，若当前页是流转链条，提示还有哪些接件草稿可续办。 */
+export function listPersistedModules(): string[] {
+  return Object.keys(allRows())
 }

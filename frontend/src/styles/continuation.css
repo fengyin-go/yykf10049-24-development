@@ -1,0 +1,92 @@
+/* 接件续办凭证与样品登记复核面板 */
+.continuation-panel,
+.review-panel {
+  margin-top: 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.continuation-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.continuation-head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.continuation-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.continuation-bar .btn {
+  align-self: flex-end;
+}
+
+.continuation-hint {
+  margin: 6px 0 0;
+  color: #7a5a1e;
+  background: #fbf4e3;
+  border: 1px solid #eddfb9;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.continuation-state {
+  margin: 12px 0;
+  font-weight: 600;
+}
+
+.continuation-state .state-message {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.continuation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.continuation-actions {
+  margin: 12px 0;
+}
+
+.continuation-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin: 0;
+}
+
+.continuation-detail dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.continuation-detail dd {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.confirmation-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+}
